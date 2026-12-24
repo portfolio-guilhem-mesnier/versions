@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>Les barres de navigation · Portfolio de Guilhem Mesnier</title>
+<link rel="stylesheet" href="data/v20/polices.css?v=202612171900">
+<link rel="icon" href="img/logo/papillons/A.webp">
+<style>
+:root{--fond:#0b0f2a;--texte:#f4f5fb;--doux:rgba(244,245,251,.7)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Figtree,Sora,system-ui,-apple-system,sans-serif;color:var(--texte);background:radial-gradient(1200px 700px at 15% -10%,#1d2a6e 0%,transparent 60%),radial-gradient(900px 600px at 100% 10%,#3a1c71 0%,transparent 55%),var(--fond)}
+main{max-width:1320px;margin:0 auto;padding:max(34px,env(safe-area-inset-top)) 16px 80px}
+header.tete{text-align:center}header.tete img{width:66px;height:66px;object-fit:contain}
+h1{font-size:clamp(30px,5vw,50px);margin:8px 0}h2{font-size:clamp(22px,3vw,32px);margin:50px 0 6px}
+.chapeau{color:var(--doux);max-width:820px;margin:0 auto;line-height:1.6}
+.liens{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.liens a{padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:600;font-size:14px}.liens a.plein{background:#f4f5fb;color:#0c1030}
+/* le banc d'essai : à gauche la liste, à droite le vrai site avec la barre choisie posée dessus */
+.banc{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;margin-top:22px}
+.liste{max-height:78vh;overflow:auto;padding-right:6px;display:grid;gap:6px;align-content:start}
+.liste button{text-align:left;padding:10px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font:inherit;cursor:pointer}
+.liste button b{display:block;font-size:14px}.liste button small{display:block;color:var(--doux);font-size:12px;margin-top:2px}
+.liste button.on{border-color:#e8c77a;background:rgba(232,199,122,.14)}
+.outils{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}
+.outils button,.outils select{padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;font:600 13px Figtree,system-ui,sans-serif;cursor:pointer}
+.outils button.on{background:#f4f5fb;color:#0c1030}
+.outils select option{color:#000}
+.ecran-ext{display:grid;place-items:start center;background:rgba(0,0,0,.25);border-radius:22px;padding:14px;border:1px solid rgba(255,255,255,.1)}
+.ecran{position:relative;width:100%;height:78vh;border-radius:16px;overflow:hidden;background:#000;transition:width .4s}
+.ecran.tablette{width:820px;max-width:100%}.ecran.telephone{width:390px;height:min(78vh,844px);border-radius:38px;box-shadow:0 0 0 10px #111,0 0 0 11px #444}
+.ecran iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0b0f2a}
+.couche{position:absolute;inset:0;pointer-events:none;z-index:2}
+.couche .bb{pointer-events:auto}
+.aide-banc{color:var(--doux);font-size:13px;margin:8px 0 0}
+@media (max-width:900px){.banc{grid-template-columns:1fr}.liste{max-height:none;grid-auto-flow:column;grid-auto-columns:220px;overflow-x:auto}}
+/* la galerie : chaque barre sur un morceau du vrai site, qu'on peut faire défiler */
+.galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(600px,100%),1fr));gap:18px;margin-top:16px}
+.carte{border-radius:22px;overflow:hidden;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1)}
+.carte .ecran{height:380px;border-radius:0}
+.carte .txt{padding:14px 16px 16px}.carte .txt b{font-size:16.5px}.carte .txt p{margin:4px 0 10px;color:var(--doux);font-size:14px;line-height:1.5}
+.carte .txt button{padding:8px 14px;border-radius:999px;border:0;background:#f4f5fb;color:#0c1030;font-weight:700;cursor:pointer}
+.pastille{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:rgba(232,199,122,.16);color:#f1d48a;margin-right:6px}
+
+/* ===================== LES BARRES ===================== */
+.bb{position:absolute;left:50%;top:14px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:6px 8px;color:#fff;font:600 13.5px/1 Figtree,system-ui,sans-serif;white-space:nowrap;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s;max-width:calc(100% - 24px)}
+.bb.cachee{transform:translate(-50%,-140%);opacity:0}
+.bb a{display:flex;align-items:center;gap:7px;padding:9px 13px;border-radius:999px;color:inherit;text-decoration:none;transition:background .25s,color .25s}
+.bb a svg{width:17px;height:17px;flex:none}
+.bb a:hover{background:rgba(255,255,255,.14)}
+.bb a.on{background:rgba(255,255,255,.2)}
+.bb .pap{display:grid;place-items:center;margin:0 10px}.bb .pap img{height:36px;width:auto;transition:transform .6s cubic-bezier(.2,.8,.2,1)}.bb .pap:hover img{transform:rotateY(180deg)}
+.bb .loupe{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);margin-left:4px}.bb .loupe svg{width:18px;height:18px}
+.bb .lib{display:inline}
+/* formes */
+.f-capsule{border-radius:999px}
+.f-rect{border-radius:16px}
+.f-ile{gap:10px;background:none!important;box-shadow:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.f-ile .grp{display:flex;gap:2px;padding:5px;border-radius:999px}
+.f-ligne{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom:1px solid rgba(255,255,255,.5)!important;border-radius:0;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.f-ligne a.on{background:none;box-shadow:inset 0 -2px 0 #fff;border-radius:0}
+.f-dock{top:auto;bottom:16px;border-radius:26px;padding:8px}
+.f-dock a{flex-direction:column;gap:4px;font-size:11px;padding:8px 10px;border-radius:16px}.f-dock a svg{width:21px;height:21px}
+.bb.f-dock.cachee{transform:translate(-50%,140%)}
+.f-rail{left:14px;top:50%;transform:translateY(-50%);flex-direction:column;border-radius:26px;padding:8px}
+.f-rail a .lib{display:none}.f-rail a{padding:11px}.f-rail .pap{margin:6px 0}
+.bb.f-rail.cachee{transform:translate(-140%,-50%)}
+.f-etages{flex-direction:column;border-radius:22px;padding:8px 10px}
+.f-etages .rang{display:flex;gap:2px}
+.f-coupe{border-radius:4px;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%);padding:6px 22px}
+.f-onglets{border-radius:14px;padding:4px}.f-onglets a{border-radius:10px}.f-onglets a.on{background:#fff;color:#0b1030}
+.f-gauche{left:16px;transform:none}.bb.f-gauche.cachee{transform:translateY(-140%)}
+.f-pastille{padding:5px}.f-pastille a .lib{display:none}.f-pastille a{padding:10px}
+/* verres */
+.v-clair{background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.05) 42%,rgba(255,255,255,.11));border:1px solid rgba(255,255,255,.24);box-shadow:0 16px 38px -14px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.42);-webkit-backdrop-filter:blur(16px) saturate(185%) brightness(.84);backdrop-filter:blur(16px) saturate(185%) brightness(.84)}
+.v-fume{background:rgba(10,12,24,.62);border:1px solid rgba(255,255,255,.14);box-shadow:0 14px 34px -14px rgba(0,0,0,.7);-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%)}
+.v-sarcelle{background:linear-gradient(135deg,rgba(31,143,147,.55),rgba(14,76,87,.55));border:1px solid rgba(127,224,220,.5);box-shadow:0 14px 34px -14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.35);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%)}
+.v-or{background:linear-gradient(135deg,rgba(20,16,8,.55),rgba(40,30,10,.5));border:1.5px solid rgba(232,199,122,.85);box-shadow:0 14px 34px -14px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,236,190,.4);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);color:#fbecc4}
+.v-givre{background:rgba(255,255,255,.32);border:1px solid rgba(255,255,255,.6);color:#0c1030;box-shadow:0 14px 34px -14px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(30px) saturate(200%) brightness(1.1);backdrop-filter:blur(30px) saturate(200%) brightness(1.1)}
+.v-givre .loupe{background:rgba(255,255,255,.5);border-color:rgba(12,16,48,.25)}
+.v-transparent{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);text-shadow:0 1px 3px rgba(0,0,0,.65)}
+.v-nuit{background:#0d1130;border:1px solid rgba(255,255,255,.12);box-shadow:0 14px 34px -14px rgba(0,0,0,.8)}
+.v-nacre{background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:2px solid transparent;background-clip:padding-box;box-shadow:0 0 0 2px transparent,0 14px 34px -14px rgba(0,0,0,.7);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);position:absolute}
+.v-nacre::before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;background:linear-gradient(120deg,#9ff,#f9c,#ffd98a,#9cf,#c9f);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+.v-ile .grp{background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.05) 42%,rgba(255,255,255,.11));border:1px solid rgba(255,255,255,.24);box-shadow:0 14px 34px -14px rgba(0,0,0,.65);-webkit-backdrop-filter:blur(16px) saturate(185%) brightness(.84);backdrop-filter:blur(16px) saturate(185%) brightness(.84)}
+/* actif : variantes */
+.a-souligne a.on{background:none;box-shadow:inset 0 -2px 0 currentColor;border-radius:0}
+.a-point a.on{background:none;position:relative}.a-point a.on::after{content:"";position:absolute;left:50%;bottom:2px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#e8c77a}
+.a-or a.on{background:linear-gradient(135deg,#f7dfa6,#e2be78 52%,#c8974a);color:#1c1405}
+.a-sarcelle a.on{background:#1f8f93;color:#fff}
+/* pas de libellés */
+.sans-lib .lib{display:none}.sans-lib a{padding:10px}
+.ecran{container-type:inline-size}
+@container (max-width:900px){.bb .lib{display:none}.bb a{padding:10px}.f-dock .lib{display:inline;font-size:10px}}
+@media (max-width:640px){.bb .lib{display:none}.bb a{padding:10px}.f-dock .lib{display:inline;font-size:10px}}
+</style></head><body><main>
+<header class="tete"><img src="img/logo/papillons/A.webp" alt="Logo gg de Guilhem Mesnier"><h1>Les barres de navigation</h1>
+<p class="chapeau">Toutes les barres sont de vraies barres en HTML, jamais des captures. Derrière chacune, c'est le vrai portfolio (la dernière version) qu'on fait défiler : on voit tout de suite la transparence, la lisibilité et le comportement quand la barre se cache. La barre du site final reste celle de la version 19 ; celles-ci sont des propositions.</p>
+<div class="liens"><a class="plein" href="#banc">Le banc d'essai</a><a href="#galerie">Toutes les barres</a><a href="beta/">La bêta</a><a href="beta/histoire-du-logo.html">L'histoire du logo</a><a href="barres-v19.html">Les barres jusqu'à la version 19</a><a href="index.html">Toutes les versions</a></div></header>
+
+<h2 id="banc">🧪 Le banc d'essai</h2>
+<p class="chapeau" style="margin:0">Choisis une barre à gauche, une taille d'écran et une page. Fais défiler le site dans le cadre : la barre suit le défilement (elle se cache en descendant, revient en remontant, si l'option est cochée).</p>
+<div class="banc"><div class="liste" id="liste"></div>
+<div><div class="outils" id="outils"><button data-ecran="" class="on">Ordinateur</button><button data-ecran="tablette">Tablette</button><button data-ecran="telephone">Téléphone</button>
+<select id="page"><option value="#/">Accueil</option><option value="#/t/kithara">Kithara</option><option value="#/t/boz">BOZ</option><option value="#/t/galeries-lafayette">Galeries Lafayette</option><option value="#/univers">Mon univers</option><option value="#/contact">Contact</option><option value="#/a-propos">À propos</option></select>
+<button id="cacher" class="on">Se cache au défilement</button></div>
+<div class="ecran-ext"><div class="ecran" id="ecran"><iframe id="site" title="Le portfolio derrière la barre"></iframe><div class="couche" id="couche"></div></div></div>
+<p class="aide-banc" id="aide"></p></div></div>
+
+<h2 id="galerie">🗂️ Toutes les barres</h2>
+<p class="chapeau" style="margin:0">Chaque cadre charge le vrai site quand on arrive dessus. On peut le faire défiler à la molette ou au doigt, comme une vraie page.</p>
+<div class="galerie" id="galerie-liste"></div>
+</main>
+<script>
+const IM_SITE={};
+/* Les pictogrammes : quatre familles différentes pour les mêmes six destinations */
+const D=["Accueil","Mes réalisations","Collections","Mon univers","À propos","Contact"];
+const P={
+ plein:[
+  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.1 2.9 11.2h2.4v8.4c0 .8.6 1.4 1.4 1.4h3.5v-5.6c0-.4.3-.7.7-.7h2.2c.4 0 .7.3.7.7V21h3.5c.8 0 1.4-.6 1.4-1.4v-8.4h2.4z"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M6 4.6h12a3.4 3.4 0 0 1 3.4 3.4v8a3.4 3.4 0 0 1-3.4 3.4H6A3.4 3.4 0 0 1 2.6 16V8A3.4 3.4 0 0 1 6 4.6zm4 3.9v7l5.8-3.5z"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.3 10.2h17.4v8.6a2.2 2.2 0 0 1-2.2 2.2H5.5a2.2 2.2 0 0 1-2.2-2.2z"/><path d="m3 9 16.6-4.5-.7-2.6c-.2-.6-.8-1-1.4-.8L3.6 4.9c-.6.2-1 .8-.8 1.4z"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 4.2c.8 4.3 2.6 6.1 6.9 6.9-4.3.8-6.1 2.6-6.9 6.9-.8-4.3-2.6-6.1-6.9-6.9 4.3-.8 6.1-2.6 6.9-6.9z"/><path d="M18 2.6c.4 1.9 1.2 2.7 3.1 3.1-1.9.4-2.7 1.2-3.1 3.1-.4-1.9-1.2-2.7-3.1-3.1 1.9-.4 2.7-1.2 3.1-3.1z"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.9" r="4.2"/><path d="M4.2 20.6c0-4.1 3.5-6.8 7.8-6.8s7.8 2.7 7.8 6.8z"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.4c5.1 0 9.1 3.4 9.1 7.7s-4 7.7-9.1 7.7c-1 0-2-.1-2.9-.4l-4.8 2.3 1.3-4.1C4.2 15 2.9 13.2 2.9 11.1c0-4.3 4-7.7 9.1-7.7z"/></svg>'],
+ trait:[
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M6 6h12M8 3h8"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.5 3.5 5.3 3.5 8.5s-1.2 6-3.5 8.5c-2.3-2.5-3.5-5.3-3.5-8.5s1.2-6 3.5-8.5z"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>'],
+ symboles:[
+  '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 21 12 12 21 3 12z"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.4 6.8 7.1.3-5.6 4.4 2 6.9L12 16.9 6.1 20.9l2-6.9-5.6-4.4 7.1-.3z"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4 20 19H4z"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg>'],
+ duo:[
+  '<svg viewBox="0 0 24 24"><path d="M12 3.1 2.9 11.2h2.4v8.4c0 .8.6 1.4 1.4 1.4h10.6c.8 0 1.4-.6 1.4-1.4v-8.4h2.4z" fill="currentColor" opacity=".35"/><path d="M10 21v-5.5c0-.4.3-.7.7-.7h2.6c.4 0 .7.3.7.7V21" fill="currentColor"/></svg>',
+  '<svg viewBox="0 0 24 24"><rect x="2.6" y="4.6" width="18.8" height="14.8" rx="3.4" fill="currentColor" opacity=".35"/><path d="M10 8.5v7l5.8-3.5z" fill="currentColor"/></svg>',
+  '<svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2.4" fill="currentColor"/><path d="M5.5 6h13M8 3h8" stroke="currentColor" stroke-width="2" opacity=".45" stroke-linecap="round"/></svg>',
+  '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" opacity=".3"/><path d="M12 6.5c.6 3.2 1.9 4.5 5.1 5.1-3.2.6-4.5 1.9-5.1 5.1-.6-3.2-1.9-4.5-5.1-5.1 3.2-.6 4.5-1.9 5.1-5.1z" fill="currentColor"/></svg>',
+  '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4" fill="currentColor" opacity=".3"/><circle cx="12" cy="9.6" r="3.4" fill="currentColor"/><path d="M6.4 18.2c1-2.6 3.1-3.8 5.6-3.8s4.6 1.2 5.6 3.8" fill="currentColor"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="M12 3.4c5.1 0 9.1 3.4 9.1 7.7s-4 7.7-9.1 7.7c-1 0-2-.1-2.9-.4l-4.8 2.3 1.3-4.1C4.2 15 2.9 13.2 2.9 11.1c0-4.3 4-7.7 9.1-7.7z" fill="currentColor" opacity=".35"/><circle cx="8" cy="11" r="1.3" fill="currentColor"/><circle cx="12" cy="11" r="1.3" fill="currentColor"/><circle cx="16" cy="11" r="1.3" fill="currentColor"/></svg>']
+};
+const LOUPE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+const PAPS={A:"img/logo/papillons/A.webp",ciel:"img/logo/papillons/b-ciel-or.webp",bleu:"img/logo/papillons/b-bleu-or.webp",arc:"img/logo/papillons/b-arc-en-ciel.webp",or:"img/logo/papillons/g-or.webp"};
+/* Chaque barre : nom, explication, forme, verre, pictogrammes, logo, actif, options */
+const BARRES=[
+ ["Version 19, la barre du site final","Pour comparer : capsule de verre clair, papillon au centre, pictogrammes pleins.","capsule","clair","plein","A","",""],
+ ["Verre fumé","La même capsule, plus sombre : le texte reste lisible sur les fonds très clairs.","capsule","fume","plein","A","",""],
+ ["Sarcelle","Le verre prend la couleur du logo, l'onglet actif en sarcelle pleine.","capsule","sarcelle","trait","ciel","a-sarcelle",""],
+ ["Or","Un liseré doré, l'onglet actif en or comme les boutons dorés du site.","capsule","or","trait","or","a-or",""],
+ ["Givre","Un verre très blanc et très flou, texte foncé, façon réglages d'Apple.","capsule","givre","trait","bleu","",""],
+ ["Presque invisible","Un simple contour : le site passe à travers, le texte garde une ombre.","capsule","transparent","plein","A","a-souligne",""],
+ ["Nuit pleine","Aucune transparence : le plus lisible partout, le moins aérien.","capsule","nuit","plein","A","",""],
+ ["Nacre","Un contour irisé, comme le papillon multicolore des débuts.","capsule","nacre","duo","arc","",""],
+ ["Trois îles","Le menu coupé en trois bulles : les liens, le papillon seul, la recherche.","ile","ile","plein","A","",""],
+ ["Rectangle arrondi","Des coins de 16 px au lieu de la capsule, plus proche de Disney+.","rect","fume","trait","A","",""],
+ ["Onglets","Un rectangle à onglets, l'onglet actif en blanc plein.","onglets","clair","plein","A","",""],
+ ["Ligne fine","Pas de fond : un trait fin sous le menu, l'onglet actif souligné.","ligne","","trait","A","",""],
+ ["Coins coupés","Une capsule aux bouts en pointe, plus graphique.","coupe","sarcelle","symboles","ciel","",""],
+ ["Symboles","Des symboles simples (rond, losange, carrés, étoile, triangle, flèche) à la place des pictogrammes.","capsule","clair","symboles","A","a-point",""],
+ ["Deux tons","Des pictogrammes en deux tons, plus doux.","capsule","fume","duo","A","",""],
+ ["Pictogrammes seuls","Seulement les pictogrammes, le nom apparaît au survol.","capsule","clair","plein","A","","sans-lib"],
+ ["Pastille compacte","Une petite capsule sans texte, collée en haut au centre.","pastille","fume","duo","bleu","",""],
+ ["À gauche","La barre posée à gauche, comme beaucoup de plateformes de streaming.","capsule","fume","trait","A","a-souligne","gauche"],
+ ["Deux étages","Le papillon et la recherche en haut, le menu en dessous.","etages","clair","plein","A","",""],
+ ["Dock en bas","La barre en bas de l'écran, comme une application de téléphone.","dock","clair","plein","A","",""],
+ ["Dock or","Le dock en bas avec le liseré doré et des pictogrammes en deux tons.","dock","or","duo","or","a-or",""],
+ ["Rail latéral","Une colonne de pictogrammes à gauche, le papillon au milieu.","rail","fume","trait","A","",""],
+ ["Rail sarcelle","Le rail en verre sarcelle, pictogrammes pleins.","rail","sarcelle","plein","ciel","a-sarcelle",""],
+ ["Givre et symboles","Le verre blanc avec les symboles simples, très clair.","capsule","givre","symboles","bleu","a-souligne",""],
+ ["Nacre et deux tons","Le contour irisé et les pictogrammes doux.","rect","nacre","duo","arc","a-point",""],
+ ["Or en ligne","La ligne fine, en or.","ligne","","duo","or","",""],
+ ["Îles sarcelle","Les trois îles, onglet actif sarcelle.","ile","ile","trait","ciel","a-sarcelle",""],
+ ["Onglets fumés","Les onglets sur verre fumé, pictogrammes en trait.","onglets","fume","trait","A","",""],
+ ["Pastille or","La petite capsule, en or.","pastille","or","plein","or","a-or",""],
+ ["Dock givre","Le dock en verre blanc, texte foncé.","dock","givre","trait","bleu","",""]
+];
+const SITE=(location.protocol==="file:"||/%F0%9F|🦋/.test(location.href))?"🏰 Portfolio Guilhem Mesnier, version 20.html":"derniere.html";
+function barre(b,i){
+ const [nom,expl,forme,verre,ico,pap,actif,opt]=b;
+ const liens=D.map((d,k)=>`<a href="#" class="${k===0?"on":""}" title="${d}">${P[ico][k]}<span class="lib">${d}</span></a>`);
+ const logo=`<span class="pap"><img src="${PAPS[pap]}" alt=""></span>`,loupe=`<span class="loupe">${LOUPE}</span>`;
+ const cls=`bb f-${forme} ${verre?"v-"+verre:""} ${actif} ${opt==="sans-lib"?"sans-lib":""} ${opt==="gauche"?"f-gauche":""}`;
+ if(forme==="ile")return `<nav class="${cls}"><span class="grp">${liens.slice(0,3).join("")}</span><span class="grp">${logo}</span><span class="grp">${liens.slice(3).join("")}${loupe}</span></nav>`;
+ if(forme==="etages")return `<nav class="${cls}"><span class="rang">${logo}${loupe}</span><span class="rang">${liens.join("")}</span></nav>`;
+ if(forme==="rail")return `<nav class="${cls}">${liens.slice(0,3).join("")}${logo}${liens.slice(3).join("")}${loupe}</nav>`;
+ if(forme==="dock")return `<nav class="${cls}">${liens.slice(0,3).join("")}${logo}${liens.slice(3).join("")}</nav>`;
+ return `<nav class="${cls}">${liens.slice(0,2).join("")}${logo}${liens.slice(2,5).join("")}${loupe}</nav>`;
+}
+/* Le vrai site dans le cadre : sa propre barre et son chargement sont masqués (quand le navigateur le permet), et sa barre suit le défilement */
+function brancher(fr,couche,cacher){
+ fr.addEventListener("load",()=>{let d;try{d=fr.contentDocument}catch(e){}if(!d)return;
+  const s=d.createElement("style");s.textContent="#barre,#mondes-tel,#menu,#chargement{display:none!important}";d.head.appendChild(s);
+  let y0=0;fr.contentWindow.addEventListener("scroll",()=>{const y=fr.contentWindow.scrollY,b=couche.querySelector(".bb");if(!b)return;
+   if(cacher()&&y>120&&y>y0+4)b.classList.add("cachee");else if(y<y0-4||y<=120)b.classList.remove("cachee");y0=y},{passive:true});
+  d.addEventListener("click",e=>{},true)});
+ couche.addEventListener("click",e=>{const a=e.target.closest(".bb a");if(!a)return;e.preventDefault();couche.querySelectorAll(".bb a").forEach(x=>x.classList.toggle("on",x===a))});
+}
+/* banc d'essai */
+let choix=0,cacher=true;const fr=document.getElementById("site"),couche=document.getElementById("couche"),ecran=document.getElementById("ecran");
+function dessinerBanc(){couche.innerHTML=barre(BARRES[choix],choix);document.querySelectorAll("#liste button").forEach((x,k)=>x.classList.toggle("on",k===choix));
+ document.getElementById("aide").textContent=BARRES[choix][0]+" : "+BARRES[choix][1]}
+document.getElementById("liste").innerHTML=BARRES.map((b,i)=>`<button type="button"><b>${i===0?'<span class="pastille">Final</span>':""}${b[0]}</b><small>${b[1]}</small></button>`).join("");
+document.querySelectorAll("#liste button").forEach((x,k)=>x.onclick=()=>{choix=k;dessinerBanc()});
+document.querySelectorAll("#outils [data-ecran]").forEach(x=>x.onclick=()=>{document.querySelectorAll("#outils [data-ecran]").forEach(y=>y.classList.toggle("on",y===x));ecran.className="ecran "+x.dataset.ecran});
+document.getElementById("page").onchange=e=>{fr.src=SITE+e.target.value};
+document.getElementById("cacher").onclick=e=>{cacher=!cacher;e.target.classList.toggle("on",cacher);if(!cacher)couche.querySelector(".bb")?.classList.remove("cachee")};
+brancher(fr,couche,()=>cacher);fr.src=SITE+"#/";dessinerBanc();
+/* galerie : chaque cadre charge le site seulement quand il arrive à l'écran */
+const G=document.getElementById("galerie-liste");
+G.innerHTML=BARRES.map((b,i)=>`<article class="carte"><div class="ecran"><iframe loading="lazy" data-src="${SITE}${["#/","#/t/kithara","#/t/baraka-jeux","#/univers","#/t/boz","#/a-propos"][i%6]}" title="Le portfolio derrière la barre ${i+1}"></iframe><div class="couche">${barre(b,i)}</div></div><div class="txt">${i===0?'<span class="pastille">Site final</span>':""}<b>${i+1}. ${b[0]}</b><p>${b[1]}</p><button type="button" data-i="${i}">Essayer dans le banc d'essai</button></div></article>`).join("");
+G.querySelectorAll(".carte").forEach(c=>brancher(c.querySelector("iframe"),c.querySelector(".couche"),()=>true));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const f=e.target;if(!f.src)f.src=f.dataset.src;io.unobserve(f)}}),{rootMargin:"300px"});
+G.querySelectorAll("iframe").forEach(f=>io.observe(f));
+G.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;choix=+b.dataset.i;dessinerBanc();document.getElementById("banc").scrollIntoView({behavior:"smooth"})});
+</script>
+</body></html>
